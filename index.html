@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SlimTrack</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#fff0f5;
+  margin:0;
+  padding:20px;
+}
+.container{
+  max-width:400px;
+  margin:auto;
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+h1{
+  text-align:center;
+  color:#e91e63;
+}
+input,button,select{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+button{
+  background:#ff80ab;
+  color:#fff;
+  border:none;
+  font-weight:bold;
+}
+.result{
+  margin-top:10px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>🌿 SlimTrack</h1>
+
+<h3>Calcular IMC</h3>
+<input type="number" id="peso" placeholder="Peso (kg)">
+<input type="number" id="altura" placeholder="Altura (m)">
+<button onclick="calcularIMC()">Calcular IMC</button>
+<div class="result" id="imcResultado"></div>
+
+<h3>Água diária</h3>
+<input type="number" id="pesoAgua" placeholder="Peso (kg)">
+<button onclick="calcularAgua()">Calcular Água</button>
+<div class="result" id="aguaResultado"></div>
+
+<h3>Lembretes</h3>
+<input type="time" id="horaLembrete">
+<select id="tipoLembrete">
+<option>Água</option>
+<option>Vitamina</option>
+<option>Caneta</option>
+</select>
+<button onclick="salvarLembrete()">Salvar Lembrete</button>
+<div id="listaLembretes"></div>
+
+</div>
+
+<script>
+function calcularIMC(){
+let p=document.getElementById('peso').value
+let a=document.getElementById('altura').value
+let imc=(p/(a*a)).toFixed(2)
+document.getElementById('imcResultado').innerText="IMC: "+imc
+}
+
+function calcularAgua(){
+let p=document.getElementById('pesoAgua').value
+let agua=(p*35)
+document.getElementById('aguaResultado').innerText="Você deve beber "+agua+" ml por dia"
+}
+
+function salvarLembrete(){
+let hora=document.getElementById('horaLembrete').value
+let tipo=document.getElementById('tipoLembrete').value
+let lista=document.getElementById('listaLembretes')
+
+let item=document.createElement('p')
+item.innerText=tipo+" às "+hora
+
+lista.appendChild(item)
+}
+</script>
+
+</body>
+</html>
